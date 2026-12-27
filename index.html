@@ -296,9 +296,18 @@ img{max-width:100%;display:block}
 @media(min-width:1000px) and (min-height:760px){.xk{position:sticky;top:calc(20px + var(--i)*20px)}}
 @media(max-width:860px){.xk{grid-template-columns:minmax(0,1fr);border-radius:26px}.xk h3{padding-top:12px}}
 @media(max-width:560px){.xk .pn{grid-template-columns:minmax(0,1fr)}}
-.pa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px;position:relative}
-@media(max-width:1000px){.pa{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pa{grid-template-columns:minmax(0,1fr)}}
-.pa>div{position:relative;background:var(--bg);color:var(--ink);border-radius:24px;padding:22px;min-height:190px;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1.5px var(--line)}
+.pbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px;position:relative}
+.pb{border-radius:28px;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);padding:clamp(20px,2.2vw,32px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;overflow:hidden;min-height:400px}
+.pb>div{display:flex;flex-direction:column;align-items:flex-start}
+.pb span{font-size:14px;font-weight:600;color:var(--acc)}.pb h3{font-size:clamp(23px,2vw,30px);line-height:1.15;margin:12px 0 0}
+.pb p{margin:12px 0 0;color:var(--soft);line-height:1.5}.pb .j{font-size:14.5px;margin-bottom:22px;overflow-wrap:anywhere}.pb .btn{margin-top:auto}
+.pb .im{position:relative;display:block}.pb .im img{position:absolute;left:0;top:6px;width:118%;height:auto;border-radius:10px;background:#fff;box-shadow:0 22px 44px -18px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.12);transform:rotate(4deg);transform-origin:0 0;transition:transform .7s var(--ease)}
+.pb:hover .im img{transform:rotate(0) translateY(-6px)}
+@media(max-width:1000px){.pbs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.pb{grid-template-columns:minmax(0,1fr)}.pb .im{height:280px;order:-1;overflow:hidden;margin:calc(-1*clamp(20px,2.2vw,32px)) -20px 0;padding-top:20px}.pb .im img{width:80%;left:13%;top:20px}}
+.pa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;position:relative}
+@media(max-width:560px){.pa{grid-template-columns:minmax(0,1fr)}}
+.pa>div{position:relative;background:var(--bg);color:var(--ink);border-radius:24px;padding:22px;min-height:150px;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1.5px var(--line)}
 .pa span{font-size:14px;font-weight:600;color:var(--acc)}.pa h3{font-size:21px;line-height:1.22;margin:12px 0 18px}.pa p{margin:auto 0 0;font-size:15px;color:var(--soft)}.pa a{color:var(--ink);font-weight:600;text-underline-offset:4px}
 
 /* quotes + beyond */
@@ -601,9 +610,11 @@ footer{padding:26px max(5vw,16px) 104px;color:var(--soft);font-size:14px;display
     <article class="xk" data-c="volt" style="--i:2"><div class="l"><time>2021<small>2021 to 2025</small></time><h3>B.Tech, CSE (AI and ML)</h3><div class="co">Presidency University, Bengaluru</div></div>
       <div class="r"><div class="pn"><div class="bx2 f"><b>CGPA 8.5</b>Computer Science and Engineering, specialising in Artificial Intelligence and Machine Learning.</div><div class="bx2"><b>Student mentor</b>Mentored five teams at the 2023 Innovative Project Expo, one of which placed 9th among more than 100.</div></div></div></article>
   </div>
+  <div class="pbs">
+    <article class="pb rv" data-c="paper"><div><span>Published paper</span><h3>An AI-Powered Legal Documentation Assistant</h3><p>First author. Uses NLP and machine learning to draft, check and analyse legal documents.</p><p class="j">IJIRT, Volume 11, Issue 12, May 2025<br>Paper ID: IJIRT178986</p><a class="btn p" href="https://ijirt.org/publishedpaper/IJIRT178986_PAPER.pdf" target="_blank" rel="noopener" aria-label="Read paper: An AI-Powered Legal Documentation Assistant">Read paper</a></div><a class="im" href="https://ijirt.org/publishedpaper/IJIRT178986_PAPER.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/paper-legal.webp" alt="" width="900" height="1273" loading="lazy"></a></article>
+    <article class="pb rv" data-c="volt"><div><span>Published paper</span><h3>Customer Support Chatbot with ML</h3><p>Co-author. Studies how NLP and machine learning improve automated customer support.</p><p class="j">IJIRCCE, Volume 13, Issue 1, January 2025<br>DOI: 10.15680/IJIRCCE.2025.1301033</p><a class="btn p" href="https://github.com/EBHAVANI17/Customer-Support-Chatbot-with-Machine-Learning-Research-paper-and-Certificate/blob/main/Published%20Research%20Paper.pdf" target="_blank" rel="noopener" aria-label="Read paper: Customer Support Chatbot with ML">Read paper</a></div><a class="im" href="https://github.com/EBHAVANI17/Customer-Support-Chatbot-with-Machine-Learning-Research-paper-and-Certificate/blob/main/Published%20Research%20Paper.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/paper-chatbot.webp" alt="" width="900" height="1273" loading="lazy"></a></article>
+  </div>
   <div class="pa">
-    <div class="rv" data-c="paper"><span>Publication</span><h3>An AI-Powered Legal Documentation Assistant</h3><p id="pl1">IJIRT, May 2025<br><a href="https://ijirt.org/publishedpaper/IJIRT178986_PAPER.pdf" target="_blank" rel="noopener" aria-label="Read An AI-Powered Legal Documentation Assistant" style="display:inline-block;padding:10px 0 4px">Read paper</a></p></div>
-    <div class="rv" data-c="paper"><span>Publication</span><h3>Customer Support Chatbot with Machine Learning</h3><p id="pl2">IJIRCCE, Jan 2025</p></div>
     <div class="rv" data-c="paper"><span>Award</span><h3>Best Team Player</h3><p>KAM Global, 2026</p></div>
     <div class="rv" data-c="paper"><span>Recognition</span><h3>Innovative Project Expo</h3><p>Presidency University, 2023</p></div>
   </div>
