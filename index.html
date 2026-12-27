@@ -64,7 +64,8 @@ img{max-width:100%;display:block}
 #intro .cols.b i{background:var(--acc);transition-delay:calc(var(--i)*.06s + .14s)}
 #intro.go .cols i{transform:translateY(-101%)}
 #intro.go .w,#intro.go .glow,#intro.go small{opacity:0!important;transition:opacity .2s}
-#intro .w{font-family:var(--disp);font-weight:700;font-size:clamp(34px,6vw,72px);letter-spacing:-.04em;position:absolute;opacity:0;filter:blur(12px);transform:scale(.94);transition:opacity .5s,filter .5s,transform .7s var(--ease)}
+#intro .w{font-family:var(--disp);font-weight:700;font-size:clamp(34px,6vw,72px);letter-spacing:-.04em;position:absolute;opacity:0;white-space:nowrap;filter:blur(8px);transform:scale(.94);transition:opacity .12s,filter .12s,transform .3s var(--ease)}
+#intro .w.on{transition-duration:.2s,.2s,.4s}
 #intro .w.on{opacity:1;filter:none;transform:none}
 #intro .w em{font-family:var(--serif);font-weight:400}
 #intro .glow{position:absolute;width:60vmin;height:60vmin;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 40%,transparent),transparent 65%);filter:blur(20px);animation:gl 3s ease-in-out infinite}
@@ -161,7 +162,7 @@ img{max-width:100%;display:block}
 .kin .row{display:flex;width:max-content;font-family:var(--disp);font-weight:800;font-size:clamp(44px,8vw,120px);letter-spacing:-.05em;line-height:1;will-change:transform}
 .kin .row span{padding-right:.5em;white-space:nowrap}
 .kin .row span em{font-family:var(--serif);font-weight:400;font-style:italic}
-.kin .row.o{color:transparent;-webkit-text-stroke:1.5px var(--lt,#dcff1e)var(--dk,#0c0d08)}
+.kin .row.o{color:var(--lt,#0c0d08)var(--dk,#dcff1e);paint-order:stroke fill;letter-spacing:-.03em;-webkit-text-stroke:3px var(--lt,#dcff1e)var(--dk,#0c0d08)}
 
 /* wall */
 .wall{position:relative;overflow:hidden;padding-block:clamp(70px,9vw,140px) 0}
@@ -468,7 +469,7 @@ footer{padding:26px max(5vw,16px) 104px;color:var(--soft);font-size:14px;display
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="cols b"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></div><div class="cols"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></div><div class="glow"></div><div class="w" id="w1">Agentic AI</div><div class="w" id="w2">Generative AI</div><div class="w" id="w3">Responsible AI</div><small>E Bhavani · AI Developer</small></div>
+<div id="intro" aria-hidden="true"><div class="cols b"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></div><div class="cols"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></div><div class="glow"></div><div class="w">Agentic AI</div><div class="w">Generative AI</div><div class="w">RAG</div><div class="w">AI Evaluation</div><div class="w">LLMOps</div><div class="w">Responsible AI</div><small>E Bhavani · AI Developer</small></div>
 <div id="pg"></div><div id="cur" data-t="Open"></div>
 
 <nav class="dock" id="nav" aria-label="Main"><span id="here" aria-hidden="true">Home</span><div class="ls" id="ls"><i></i></div>
@@ -646,11 +647,11 @@ for(const l of $$('[data-s]'))l.innerHTML=[...l.textContent].map((c,i)=>c===' '?
 const intro=$('#intro');let introDone=false;
 const endIntro=()=>{if(introDone)return;introDone=true;intro.classList.add('go');setTimeout(()=>document.body.classList.add('on'),300);setTimeout(()=>intro.remove(),1500)};
 if(R){intro.remove();document.body.classList.add('on')}else{
- const ws=['#w1','#w2','#w3'].map(s=>$(s));let k=0;const step=()=>{if(introDone)return;ws.forEach((w,i)=>w.classList.toggle('on',i===k));k++;if(k<=ws.length)setTimeout(step,600);else endIntro()};setTimeout(step,150);
+ const ws=$$('#intro .w');let k=0;const step=()=>{if(introDone)return;ws.forEach((w,i)=>w.classList.toggle('on',i===k));k++;if(k<=ws.length)setTimeout(step,400);else endIntro()};setTimeout(step,150);
  intro.addEventListener('click',endIntro);addEventListener('keydown',endIntro,{once:true})}
 
 /* kinetic band */
-const K1='Agentic AI — <em>Generative AI</em> — Governance — <em>RAG</em> — LLMOps — ',K2='Python — LangGraph — FastAPI — PyTorch — PostgreSQL — Docker — ';
+const K1='Agentic AI — <em>Generative AI</em> — RAG — <em>AI Evaluation</em> — LLMOps — <em>AI Governance</em> — Multi-Agent Systems — <em>Computer Vision</em> — NLP — <em>AI Automation</em> — ',K2='Python — LangGraph — FastAPI — PyTorch — PostgreSQL — Docker — ';
 $('#k1').innerHTML=`<span>${K1}</span><span>${K1}</span>`;$('#k2').innerHTML=`<span>${K2}</span><span>${K2}</span>`;
 
 /* data */
@@ -863,7 +864,7 @@ const onScroll=()=>{tick=false;const y=scrollY,h=innerHeight,max=root.scrollHeig
  if(R)return;
  {const b=say.getBoundingClientRect(),n=Math.ceil((h*.88-b.top)/(b.height+h*.34)*sw.length);sw.forEach((x,i)=>x.classList.toggle('y',i<n));sm.forEach(m=>m.classList.toggle('y',m.lastElementChild.classList.contains('y')))}
  const sr=story.getBoundingClientRect();if(sr.top<h&&sr.bottom>0){sq=Math.min(1,Math.max(0,-sr.top/(sr.height-h)));const b=Math.min(3,Math.floor(sq*4+.2));if(b!==sb){sb=b;beats.forEach((x,i)=>{x.classList.toggle('on',i===b);x.classList.toggle('off',i<b)});rail.forEach((x,i)=>x.classList.toggle('on',i===b))}rail.forEach((x,i)=>x.lastElementChild.style.transform=`scaleX(${Math.min(1,Math.max(0,sq*4-i))})`)}
- const kr=kin.getBoundingClientRect();if(kr.bottom>0&&kr.top<h){const k=(h-kr.top)/(h+kr.height);k1.style.transform=`translate3d(${-k*40}%,0,0)`;k2.style.transform=`translate3d(${-50+k*40}%,0,0)`}
+ const kr=kin.getBoundingClientRect();if(kr.bottom>0&&kr.top<h){const k=(h-kr.top)/(h+kr.height);k1.style.transform=`translate3d(${-k*20}%,0,0)`;k2.style.transform=`translate3d(${-50+k*40}%,0,0)`}
  for(const m of mocks){const r=m.getBoundingClientRect();if(r.bottom<0||r.top>h)continue;const k=Math.min(1,Math.max(0,(h-r.top)/(h*.75)));const f=m.querySelector('.fr');f.style.setProperty('--rx',(18*(1-k)).toFixed(2)+'deg');f.style.setProperty('--ry',(-10*(1-k)).toFixed(2)+'deg');f.style.setProperty('--sc',(.86+.14*k).toFixed(3))}
 };
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});addEventListener('resize',onScroll);onScroll();
