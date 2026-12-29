@@ -12,6 +12,14 @@
 {
 const GH='https://github.com/EBHAVANI17/';
 window.FLAGSHIP=[
+ {id:"akhanda",t:"Akhanda AI",g:"Food label scanner · Sarvam AI hackathon",sub:"Know what is inside your food pack.",st:"Live",c:["#2458d6","#050b24","#12307d","#9cc2ff"],tags:["Agents","Full-stack","ML and vision"],
+  img:["img/ak-1.jpg","img/ak-2.jpg","img/ak-3.jpg"],url:"akhanda-ai.vercel.app",
+  sum:"A food label scanner built for the Sarvam Year-End Hackathon in December 2026. It reads a photo of an Indian food pack and explains its additives, allergens and nutrition in 23 languages, by text and voice.",
+  why:"Food labels use small print, additive codes and often a language the buyer does not read. Akhanda AI turns the label into a clear report, and asks for a better photo when details are missing instead of guessing.",
+  f:["Reads the back of the pack with Sarvam Vision, or looks up the barcode","Fixed rules decide the score and verdict; the language model only explains them","Allergy warnings that match Indian ingredient names and “may contain” lines","Text and voice in English and all 22 scheduled Indian languages","Follow-up questions by typing or speaking, answered from the scanned pack","Health profile that adds warnings for conditions such as diabetes and high blood pressure"],
+  ar:["Label photo or barcode","Sarvam Vision","Fixed rules","Sarvam 105B explains","Sarvam Translate","Bulbul voice"],
+  m:[["23","languages, by text and voice"],["5","Sarvam AI models combined"],["19/19","allergens found on a 6-pack test set"]],
+  s:["Sarvam Vision","Sarvam 105B","Bulbul","Saaras","FastAPI","PostgreSQL","Next.js"],l:[["Live demo","https://akhanda-ai.vercel.app/"],["GitHub",GH+"AKHANDA-AI"]]},
  {id:"agentops",t:"AgentOps",g:"Governance runtime for AI agents",sub:"Permissions, approvals and audit for AI agents.",st:"Active development",c:["#0d8fdc","#021a31","#08498a","#7fd6ff"],tags:["Agents","Full-stack"],
   img:["img/agentops-1.jpg","img/agentops-2.jpg","img/agentops-3.jpg"],url:"github.com/EBHAVANI17/AgentOps",
   sum:"A multi-tenant runtime that places every AI agent action behind policy checks, human approval where required, and a complete audit trail.",
