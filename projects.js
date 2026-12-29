@@ -14,7 +14,7 @@ const GH='https://github.com/EBHAVANI17/';
 window.FLAGSHIP=[
  {id:"akhanda",t:"Akhanda AI",g:"Food label scanner · Sarvam AI hackathon",sub:"Know what is inside your food pack.",st:"Live",c:["#2458d6","#050b24","#12307d","#9cc2ff"],tags:["Agents","Full-stack","ML and vision"],
   img:["img/ak-1.jpg","img/ak-2.jpg","img/ak-3.jpg"],url:"akhanda-ai.vercel.app",
-  sum:"A food label scanner built for the Sarvam Year-End Hackathon in December 2026. It reads a photo of an Indian food pack and explains its additives, allergens and nutrition in 23 languages, by text and voice.",
+  sum:"A food label scanner, designed and built independently for the Sarvam Year-End Hackathon in December 2026. It reads a photo of an Indian food pack and explains its additives, allergens and nutrition in 23 languages, by text and voice.",
   why:"Food labels use small print, additive codes and often a language the buyer does not read. Akhanda AI turns the label into a clear report, and asks for a better photo when details are missing instead of guessing.",
   f:["Reads the back of the pack with Sarvam Vision, or looks up the barcode","Fixed rules decide the score and verdict; the language model only explains them","Allergy warnings that match Indian ingredient names and “may contain” lines","Text and voice in English and all 22 scheduled Indian languages","Follow-up questions by typing or speaking, answered from the scanned pack","Health profile that adds warnings for conditions such as diabetes and high blood pressure"],
   ar:["Label photo or barcode","Sarvam Vision","Fixed rules","Sarvam 105B explains","Sarvam Translate","Bulbul voice"],
