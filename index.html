@@ -380,6 +380,8 @@ footer{padding:26px max(5vw,16px) 104px;color:var(--soft);font-size:14px;display
 .deal{position:relative;height:380vh}.dst{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;perspective:1600px}
 .deal h2{position:absolute;left:0;right:0;top:3.5svh;margin:0;text-align:center;font:400 min(13.4vw,27svh)/1.1 var(--cond);letter-spacing:0;white-space:nowrap}
 .disc{position:absolute;left:50%;bottom:-8svh;width:min(80svh,92vw);aspect-ratio:1;border-radius:50%;translate:-50% 0;background:var(--lt,#fffef2)var(--dk,#dcff1e)}
+.dme{position:absolute;left:50%;bottom:-1.5svh;height:80svh;width:auto;max-width:none;margin-left:calc(80svh*-.2094);z-index:20;transform-origin:50% 100%;pointer-events:none;will-change:transform}
+@media(max-width:900px) and (orientation:portrait){.dme{height:60svh;margin-left:calc(60svh*-.2094)}}
 .dc{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;cursor:pointer;will-change:transform}
 .dc .in{position:absolute;inset:0;transform-style:preserve-3d}
 .dc .f,.dc .b{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 26px 40px -22px rgba(0,0,0,.6)}
@@ -597,7 +599,7 @@ html,body{overflow-x:clip}
  .dock .ls{display:none}#here,#mb{display:grid}#here{display:block;min-width:112px}
  .story{height:auto}.story .stick{position:static;height:auto;padding:70px max(5vw,16px)}.story #dust,.story .rail{display:none}.story .beats{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.story .beat{position:static;width:auto;opacity:1;visibility:visible;transform:none!important}.story .beat h2{font-size:46px}
  .jr.flat .jst{padding-block:40px}.jr.flat .jf.c .jg{grid-template-columns:repeat(2,minmax(0,1fr))}
- .deal{height:auto}.dst{height:auto;min-height:0;position:static;padding:36px 5vw 60px;display:block}.deal h2{position:static;font-size:64px;margin-bottom:22px}.disc{display:none}
+ .deal{height:auto}.dme{display:none}.dst{height:auto;min-height:0;position:static;padding:36px 5vw 60px;display:block}.deal h2{position:static;font-size:64px;margin-bottom:22px}.disc{display:none}
  #dcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.dc{position:relative!important;transform:none!important;width:auto!important;height:150px!important}.dc:nth-child(n){display:block}.dc .in{transform:none!important}.dc .b{display:none}
  .scene{min-height:0;padding-block:56px}.more{height:auto;min-height:0}.stage{height:320px}.ac{width:230px}.arc{--cw:230px}
 }
@@ -622,11 +624,11 @@ html,body{overflow-x:clip}
 
 <div class="trip" id="trip">
 <div class="fg b" aria-hidden="true"><i id="fd"></i><div class="beam" id="bm"></div></div>
-<div class="fg f" aria-hidden="true"><img id="fa" src="img/me.webp" width="940" height="3082" alt=""><em class="orb">LangGraph</em><em class="orb">MCP</em><em class="orb">CrewAI</em><em class="orb">FastAPI</em><em class="orb">PyTorch</em><em class="orb">pgvector</em><em class="orb">Langfuse</em><em class="orb">Docker</em></div>
+<div class="fg f" aria-hidden="true"><img id="fa" src="img/me.webp" width="962" height="3088" alt=""><em class="orb">LangGraph</em><em class="orb">MCP</em><em class="orb">CrewAI</em><em class="orb">FastAPI</em><em class="orb">PyTorch</em><em class="orb">pgvector</em><em class="orb">Langfuse</em><em class="orb">Docker</em></div>
 <header class="hero" id="top">
   <div class="arch" aria-hidden="true"></div>
   <h1 aria-label="E Bhavani"><span class="ln" data-s aria-hidden="true">E BHAVANI</span></h1>
-  <div class="me"><img src="img/me.webp" alt="E Bhavani in a navy pinstripe suit" width="940" height="3082"></div>
+  <div class="me"><img src="img/me.webp" alt="E Bhavani in a navy pinstripe suit" width="962" height="3088"></div>
   <div class="hl">
     <div class="av fade d1"><i></i>Available for new roles · Bengaluru</div>
     <p class="tag fade d2">AI Developer specialising in agentic and generative AI.</p>
@@ -701,6 +703,7 @@ html,body{overflow-x:clip}
 <section class="deal" data-c="volt" id="deal" aria-labelledby="dh"><div class="dst">
   <h2 id="dh">Selected work</h2>
   <div class="disc" aria-hidden="true"></div>
+  <img class="dme" src="img/me-work.webp" width="956" height="2120" alt="E Bhavani in a navy pinstripe suit, hands on hips">
   <div id="dcs"></div>
 </div></section>
 
@@ -982,7 +985,7 @@ $('#cpy').addEventListener('click',async e=>{const b=e.currentTarget;try{await n
 if(R){jr.classList.add('flat');say.classList.add('all')}
 else{
  /* face x, face y, eye spacing, disc x, disc y, disc radius, turn; x and y are shares of the stage, sizes of U */
- const EX=538,EY=248,ES=120,WIDE=[[.74,.3,.084,.74,.6,.42,-7],[.5,.25,.068,.5,.6,.36,0],[.24,.3,.1,.24,.62,.42,8],[.76,.13,.0325,.76,.54,.44,-5]],
+ const EX=539,EY=250,ES=121,WIDE=[[.74,.3,.084,.74,.6,.42,-7],[.5,.25,.068,.5,.6,.36,0],[.24,.3,.1,.24,.62,.42,8],[.76,.13,.0325,.76,.54,.44,-5]],
   TALL=[[.55,.18,.115,.55,.3,.44,-7],[.5,.17,.092,.5,.3,.4,0],[.42,.2,.14,.42,.3,.46,8],[.6,.08,.0345,.6,.27,.42,-5]];
  const mix=(a,b,t)=>a+(b-a)*t,ss=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};let cur=-1,q=0,W=0,H=0,top0=0,len=1;
  const size=()=>{const s=$('.jst');W=s.clientWidth;H=s.clientHeight;top0=jr.getBoundingClientRect().top+scrollY;len=jr.offsetHeight-H};
@@ -992,7 +995,7 @@ else{
   if(n!==cur){cur=n;if(n===3)flap();fs.forEach((e,i)=>e.classList.toggle('on',i===n));bt.forEach((b,i)=>i===Math.min(3,Math.round(t))?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
   const w=Math.ceil((p-.5)/.45*sw.length+Math.max(0,t)*60);sw.forEach((x,i)=>x.classList.toggle('y',i<w));sm.forEach(m=>m.classList.toggle('y',m.lastElementChild.classList.contains('y')));
   if(!on)return;let v,e=ss(p);const tall=innerWidth<=900;
-  if(y<0){const r=me0.getBoundingClientRect(),a=ar.getBoundingClientRect(),z=r.width/940,from=[r.left+EX*z,r.top+EY*z,z*ES,a.left+a.width/2,a.top+a.width/2,a.width/2*.96,0];to=at(0);if(tall){e=r.bottom>0?0:1;const lift=(1-ss(-r.bottom/(H*.36)))*H*.5-y;to[1]+=lift;to[4]+=lift}v=to.map((b,i)=>mix(from[i],b,e))}
+  if(y<0){const r=me0.getBoundingClientRect(),a=ar.getBoundingClientRect(),z=r.width/962,from=[r.left+EX*z,r.top+EY*z,z*ES,a.left+a.width/2,a.top+a.width/2,a.width/2*.96,0];to=at(0);if(tall){e=r.bottom>0?0:1;const lift=(1-ss(-r.bottom/(H*.36)))*H*.5-y;to[1]+=lift;to[4]+=lift}v=to.map((b,i)=>mix(from[i],b,e))}
   else{const a=at(k),b=at(k+1);v=a.map((x,i)=>mix(x,b[i],f));v[6]+=Math.sin(f*Math.PI)*(k%2?14:-14)}
   const[x,yy,s,dx,dy,r,an]=v;
   fd.style.transform=`translate3d(${dx-r}px,${dy-r}px,0) scale(${r/100})`;
@@ -1043,22 +1046,28 @@ $('#qt').innerHTML=Q.map(([,c,r])=>`<button aria-pressed="false">${esc(c)}<small
 
 /* case study */
 /* card throw */
-{const deal=$('#deal'),N=8;
+{const deal=$('#deal'),me=$('.dme'),N=8;
  $('#dcs').innerHTML=AP.slice(0,N).map((p,i)=>`<button class="dc" data-i="${i}" aria-label="Open ${esc(p.t)}"><span class="in"><span class="f"><img src="${p.img[0]}" alt=""><span class="t">${esc(p.t)}<small>${esc(p.g)}</small></span></span><span class="b"><i>EB</i></span></span></button>`).join('');
  const cs=$$('.dc'),mix=(a,b,k)=>a+(b-a)*k,cl=x=>Math.min(1,Math.max(0,x)),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
  let W,H,sm,cw,ch,G=[],q=0,live=false;
  const size=()=>{const st=$('.dst');W=st.clientWidth;H=st.clientHeight;sm=W<=900&&H>W;
-  const gap=sm?10:Math.max(14,W*.014),cols=sm?2:4,rows=sm?3:2,n=cols*rows,top=H*(sm?.17:.32),end=H-(sm?96:100);
-  cw=Math.min(sm?400:340,(W*.92-gap*(cols-1))/cols);ch=Math.min(cw*.84,(end-top-gap*(rows-1))/rows);
-  const x0=(W-cw*cols-gap*(cols-1))/2,y0=top+(end-top-ch*rows-gap*(rows-1))/2,mid=y0+(ch*rows+gap*(rows-1))/2;
-  G=cs.map((c,i)=>{c.style.width=cw+'px';c.style.height=ch+'px';const k=i%cols;return{x:x0+k*(cw+gap),y:y0+(i/cols|0)*(ch+gap),d:k<cols/2?-1:1,a:(i-(n-1)/2)*(sm?10:8.5),mid}})};
- const draw=()=>{const step=.52/(sm?6:N);
-  cs.forEach((c,i)=>{const g=G[i],p=cl((q-.08-i*step)/.36),e=io(p),s0=sm?1.02:1,air=Math.sin(Math.PI*p),a=g.a+Math.sin(performance.now()/1100+i*.5)*1.1*(1-p);
-   const r=a*Math.PI/180,Rr=ch*1.55,hx=W/2+Math.sin(r)*Rr-cw/2,hy=g.mid+Rr-Math.cos(r)*Rr-ch/2;
-   const x=mix(hx,g.x,e),y=mix(hy,g.y,e)-air*H*.09,z=mix(a,0,e),k=mix(s0,1,e)+air*.08;
+  /* desktop: two columns of cards on each side of the photo; upright screens: a grid above it */
+  const gap=sm?10:Math.max(12,W*.012),ph=H*(sm?.6:.8),pw=ph*.451,top=H*(sm?.17:.33),end=H-(sm?H*.25:96),rows=sm?3:2,side=(W-pw)/2-W*.025-gap;
+  cw=sm?Math.min(400,(W-32-gap)/2):Math.min(320,(side-gap)/2);ch=Math.min(cw*.88,(end-top-gap*(rows-1))/rows);
+  const y0=top+(end-top-ch*rows-gap*(rows-1))/2,hy=H*1.015-ph*.43;
+  G=cs.map((c,i)=>{c.style.width=cw+'px';c.style.height=ch+'px';const right=sm?i%2===1:i%2===0,k=i>>1,d=right?1:-1;let x,y;
+   if(sm){x=right?W/2+gap/2:W/2-gap/2-cw;y=y0+k*(ch+gap)}
+   else{const col=k%2,row=k>>1,m=W/2+d*(pw*.5+gap);x=right?m+col*(cw+gap):m-cw-col*(cw+gap);y=y0+row*(ch+gap)}
+   return{x,y,d,k,a:d*(14+k*15),hx:W/2+(right?.24:-.19)*pw,hy}})};
+ const draw=()=>{const step=.54/(sm?6:N);let lean=0;const down=sm?io(cl((q-.15)/.65))*H*.34:0;
+  cs.forEach((c,i)=>{const g=G[i],p=cl((q-.08-i*step)/.34),e=io(p),s0=sm?.6:.56,air=Math.sin(Math.PI*p),a=g.a+Math.sin(performance.now()/1100+i)*1.1*(1-p);
+   /* before the deal the cards fan out from the hands */
+   const r=a*Math.PI/180,Rr=ch*s0*.7,hx=g.hx+Math.sin(r)*Rr-cw/2,hy=g.hy-Math.cos(r)*Rr-ch/2+down;
+   const x=mix(hx,g.x,e)+g.d*air*W*.02,y=mix(hy,g.y,e)-air*H*.1,z=mix(a,0,e),k=mix(s0,1,e)+air*.08;
    c.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${z.toFixed(2)}deg) scale(${k.toFixed(3)})`;
    c.firstChild.style.transform=`rotateY(${(180*(1-io(cl((p-.1)/.75)))).toFixed(1)}deg)`;
-   c.style.zIndex=p>.02&&p<.98?40-i:10+i;c.dataset.p=p>.95?1:0})};
+   c.style.zIndex=p>.1?40-i:10-g.k;c.dataset.p=p>.95?1:0;lean+=g.d*Math.sin(Math.PI*cl(p*2))});
+  me.style.transform=`translateY(${down.toFixed(1)}px) rotate(${(lean*.6).toFixed(2)}deg)`};
  const go=()=>{if(!live||LOW.matches)return;const b=deal.getBoundingClientRect(),want=cl(-b.top/(b.height-H));q+=(want-q)*.13;if(Math.abs(want-q)<.0004)q=want;draw();requestAnimationFrame(go)};
  size();
  if(R){deal.classList.add('flat');q=1;draw()}
