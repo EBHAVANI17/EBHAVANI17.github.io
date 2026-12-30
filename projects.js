@@ -12,7 +12,7 @@
 {
 const GH='https://github.com/EBHAVANI17/';
 window.FLAGSHIP=[
- {id:"akhanda",t:"Akhanda AI",g:"Food label scanner · Sarvam AI hackathon",sub:"Know what is inside your food pack.",st:"Live",c:["#2458d6","#050b24","#12307d","#9cc2ff"],tags:["Personal","Agents","Full-stack","ML and vision"],
+ {id:"akhanda",t:"Akhanda AI",g:"Food label scanner · Sarvam AI hackathon",sub:"Know what is inside your food pack.",film:["akhanda-demo.mp4","img/ak-demo.jpg","Product walkthrough with narration, 2 min 36 s."],st:"Live",c:["#2458d6","#050b24","#12307d","#9cc2ff"],tags:["Personal","Agents","Full-stack","ML and vision"],
   img:["img/ak-1.jpg","img/ak-2.jpg","img/ak-3.jpg"],url:"akhanda-ai.vercel.app",
   sum:"A food label scanner, designed and built independently for the Sarvam Year-End Hackathon in December 2026. It reads a photo of an Indian food pack and explains its additives, allergens and nutrition in 23 languages, by text and voice.",
   why:"Food labels use small print, additive codes and often a language the buyer does not read. Akhanda AI turns the label into a clear report, and asks for a better photo when details are missing instead of guessing.",
