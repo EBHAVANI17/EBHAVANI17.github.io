@@ -470,6 +470,15 @@ footer{padding:26px max(5vw,16px) 104px;color:var(--soft);font-size:14px;display
 @media(min-width:901px) and (max-height:760px){.jf .jc{top:50%}.jf h2{font-size:clamp(30px,6.4vh,46px);margin-bottom:14px}.jn b{font-size:44px}.jn>div{padding:7px 0}.jg>*{padding:14px 16px}.jg p{font-size:14.5px;line-height:1.35}}
 .bgs{z-index:0;isolation:isolate}
 /* card 7: one open, the rest folded */
+/* Professional direction */
+.dir .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,84px);align-items:start}
+.dir .dl{position:sticky;top:14vh}.dir h2{margin:0}.dir .dl p{font-family:var(--disp);font-weight:600;font-size:clamp(21px,1.9vw,28px);line-height:1.32;letter-spacing:-.015em;margin:clamp(20px,2vw,30px) 0 0;text-wrap:pretty}
+.dir mark{color:inherit;--hl:var(--lt,#dcff1e)var(--dk,#7c9100);background:linear-gradient(var(--hl),var(--hl)) 0 88%/100% 42% no-repeat}
+.dir .dg{display:grid;gap:14px}.dir article{border-radius:24px;padding:clamp(20px,2.1vw,32px);background:var(--lt,#f1ffa3)var(--dk,var(--bg2));box-shadow:inset 0 0 0 1.5px var(--line)}
+.dir article h3{margin:0;font-size:clamp(21px,1.9vw,28px)}.dir article p{margin:8px 0 0;color:var(--soft);font-size:17px;line-height:1.5}
+.dir article:first-child{background:#dcff1e;color:#0c0d08;box-shadow:none}.dir article:first-child p{color:#0c0d08}
+@media(max-width:900px){.dir .wrap{grid-template-columns:minmax(0,1fr)}.dir .dl{position:static}}
+@media(min-width:601px) and (max-width:900px){.dir .dg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fold{display:flex;gap:10px;height:540px;margin-top:46px}
 .fp{all:unset;box-sizing:border-box;cursor:pointer;position:relative;flex:1 1 0;overflow:hidden;border-radius:22px;background:var(--h);color:#fffaf0;transition:flex-grow .8s var(--ease)}
 .fp.on{flex-grow:7.5;cursor:default}
@@ -687,6 +696,17 @@ html,body{overflow-x:clip}
 </div></section>
 
 <div class="ed" data-c="" aria-hidden="true"><i></i></div>
+<section class="band dir" id="direction" aria-labelledby="dirh"><div class="wrap">
+  <div class="dl"><h2 id="dirh" class="rv">Professional <em class="s">direction</em></h2>
+  <p class="rv">I want to build AI products that go beyond conventional automation: <mark>agentic systems</mark> that turn <mark>frontier research</mark> into <mark>practical applications</mark> for complex problems at scale.</p></div>
+  <div class="dg">
+    <article class="rv"><h3>Autonomous and multi-agent systems</h3><p>Agents that plan, work together and complete complex tasks, with human oversight for sensitive actions.</p></article>
+    <article class="rv"><h3>Intelligent decision-making</h3><p>Systems that help organisations make informed decisions, based on reliable data and clear reasoning.</p></article>
+    <article class="rv"><h3>Research to application</h3><p>Following advances in frontier AI, testing new ideas and developing the strongest into working products.</p></article>
+    <article class="rv"><h3>Collaboration and open source</h3><p>Working with developers, researchers and innovators, sharing knowledge and contributing to open-source projects.</p></article>
+  </div>
+</div></section>
+
 <section class="band" aria-labelledby="fh"><div class="wrap">
   <h2 id="fh" class="rv">Areas of <em class="s">expertise</em></h2>
   <p class="lede rv" style="margin-top:18px">Core capabilities, each applied in a real project.</p>
