@@ -393,7 +393,6 @@ footer{padding:26px max(5vw,16px) 104px;color:var(--soft);font-size:14px;display
 .deal h2{position:absolute;left:0;right:0;top:3.5svh;margin:0;text-align:center;font:400 min(13.4vw,27svh)/1.1 var(--cond);letter-spacing:0;white-space:nowrap}
 .disc{position:absolute;left:50%;bottom:-8svh;width:min(80svh,92vw);aspect-ratio:1;border-radius:50%;translate:-50% 0;background:var(--lt,#fffef2)var(--dk,#dcff1e)}
 .dme{position:absolute;left:50%;bottom:-1.5svh;height:80svh;width:auto;max-width:none;margin-left:calc(80svh*-.2094);z-index:20;transform-origin:50% 100%;pointer-events:none;will-change:transform}
-@media(orientation:portrait){.dme{height:60svh;margin-left:calc(60svh*-.2094)}}
 .dc{all:unset;box-sizing:border-box;position:absolute;left:0;top:0;cursor:pointer;will-change:transform}
 .dc .in{position:absolute;inset:0;transform-style:preserve-3d}
 .dc .f,.dc .b{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 26px 40px -22px rgba(0,0,0,.6)}
@@ -404,7 +403,9 @@ footer{padding:26px max(5vw,16px) 104px;color:var(--soft);font-size:14px;display
 .dc .b{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#dcff1e 0 3px,transparent 3px 14px),#0c0d08;border:8px solid #0c0d08;outline:2px solid #dcff1e;outline-offset:-6px;display:grid;place-items:center}
 .dc .b i{font:400 44px/1 var(--cond);background:#dcff1e;color:#0c0d08;padding:12px 16px;border-radius:12px}
 .dc:hover .f,.dc:focus-visible .f{outline:3px solid var(--acc);outline-offset:3px}
-@media(max-width:760px){.dc .t{padding:7px 10px 9px;font-size:14.5px}.dc small{display:none}.dc .f,.dc .b{border-radius:13px}.dc:nth-child(n+7){display:none}.deal h2{top:4svh;font-size:15.4vw}.disc{bottom:11svh}}
+@media(max-width:760px){.dc .t{padding:7px 10px 9px;font-size:14.5px}.dc small{display:none}.dc .f,.dc .b{border-radius:13px}.deal h2{top:4svh;font-size:15.4vw}.disc{bottom:11svh}}
+.deal.up .dc img,.deal.up .dc small{display:none}.deal.up .dc .f{align-items:center;justify-content:center;border-radius:14px;border-width:1.5px;box-shadow:0 10px 18px -12px rgba(0,0,0,.7)}.deal.up .dc .t{padding:0 3px;font-size:var(--cf);line-height:1.18;text-align:center}
+.deal.up .dc .b{border-width:3px;outline-width:1.5px;outline-offset:-3px;border-radius:14px;box-shadow:none}.deal.up .dc .b i{font-size:16px;padding:4px 6px;border-radius:5px}
 .deal.flat{height:auto}.deal.flat .dst{position:relative}
 
 :root[data-eb=dark]{--now:#dcff1e!important;--non:#0c0d08!important}
@@ -613,7 +614,7 @@ html,body{overflow-x:clip}
  .jf .say{font-size:36px}.jw{padding:16px 22px}.jw b{font-size:24px}.jn b{font-size:54px}.jn>div{grid-template-columns:120px minmax(0,1fr);padding:11px 0}.jn h3{font-size:22px}.jn p{font-size:17px}
  .beat{width:min(620px,86vw)}.beat p{font-size:21px}.rail span{font-size:16px}
  .scene{min-height:0;padding-block:90px}.scene p.d{font-size:19px;max-width:none}.scene .wrap{gap:44px}
- .story{height:360svh}.dc small{display:none}.dc .t{font-size:19px}.dc:nth-child(n+7){display:none}
+ .story{height:360svh}
 }
 /* phones and small tablets held sideways: ordinary scrolling, compact menu */
 @media(max-height:520px){
@@ -735,7 +736,7 @@ html,body{overflow-x:clip}
 <section class="deal" data-c="volt" id="deal" aria-labelledby="dh"><div class="dst">
   <h2 id="dh">Selected work</h2>
   <div class="disc" aria-hidden="true"></div>
-  <img class="dme" src="img/me-work.webp?v=2" width="992" height="2196" alt="E Bhavani in a navy pinstripe suit, hands on hips">
+  <img class="dme" src="img/me-work.webp?v=3" width="992" height="2196" alt="E Bhavani in a navy pinstripe suit, hands on hips">
   <div id="dcs"></div>
 </div></section>
 
@@ -1083,23 +1084,25 @@ $('#qt').innerHTML=Q.map(([,c,r])=>`<button aria-pressed="false">${esc(c)}<small
  const cs=$$('.dc'),mix=(a,b,k)=>a+(b-a)*k,cl=x=>Math.min(1,Math.max(0,x)),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
  let W,H,sm,cw,ch,G=[],q=0,live=false;
  const size=()=>{const st=$('.dst');W=st.clientWidth;H=st.clientHeight;sm=H>W;
-  /* desktop: two columns of cards on each side of the photo; upright screens: a grid above it */
-  const gap=sm?10:Math.max(12,W*.012),ph=H*(sm?.6:.8),pw=ph*.451,top=H*(sm?.17:.33),end=H-(sm?H*.25:96),rows=sm?3:2,side=(W-pw)/2-W*.025-gap;
-  cw=sm?Math.min(400,(W-32-gap)/2):Math.min(320,(side-gap)/2);ch=Math.min(cw*.88,(end-top-gap*(rows-1))/rows);
-  const y0=top+(end-top-ch*rows-gap*(rows-1))/2,hy=H*1.015-ph*.43;
-  G=cs.map((c,i)=>{c.style.width=cw+'px';c.style.height=ch+'px';const right=sm?i%2===1:i%2===0,k=i>>1,d=right?1:-1;let x,y;
-   if(sm){x=right?W/2+gap/2:W/2-gap/2-cw;y=y0+k*(ch+gap)}
+  /* landscape: two columns of cards on each side of the photo; upright screens: one column of name boxes beside each hand */
+  deal.classList.toggle('up',sm);
+  const gap=sm?Math.min(14,H*.011):Math.max(12,W*.012),ph=sm?Math.min(W*1.52,H*.82):H*.8,pw=ph*.451,pt=Math.max(H-ph,H*.19),top=sm?pt+ph*.475:H*.33,end=H-(sm?84:96),rows=sm?4:2,side=(W-pw)/2-W*.025-gap,in0=pw*.425+5;
+  me.style.cssText=sm?`height:${ph}px;top:${pt}px;bottom:auto;margin-left:${-pw*.49}px`:'';
+  cw=sm?Math.min(150,W/2-in0-7):Math.min(320,(side-gap)/2);ch=sm?Math.min(cw*.78,(end-top-gap*3)/4):Math.min(cw*.88,(end-top-gap*(rows-1))/rows);deal.style.setProperty('--cf',Math.min(17,Math.max(10.5,cw*.165))+'px');
+  const y0=sm?top:top+(end-top-ch*rows-gap*(rows-1))/2,hy=sm?pt+ph*.52:H*1.015-ph*.43;
+  G=cs.map((c,i)=>{c.style.width=cw+'px';c.style.height=ch+'px';const right=i%2===0,k=i>>1,d=right?1:-1;let x,y;
+   if(sm){x=right?W/2+in0:W/2-in0-cw;y=y0+k*(ch+gap)}
    else{const col=k%2,row=k>>1,m=W/2+d*(pw*.5+gap);x=right?m+col*(cw+gap):m-cw-col*(cw+gap);y=y0+row*(ch+gap)}
-   return{x,y,d,k,a:d*(14+k*15),hx:W/2+(right?.24:-.19)*pw,hy}})};
- const draw=()=>{const step=.54/(sm?6:N);let lean=0;const down=sm?io(cl((q-.15)/.65))*H*.34:0;
-  cs.forEach((c,i)=>{const g=G[i],p=cl((q-.08-i*step)/.34),e=io(p),s0=sm?.6:.56,air=Math.sin(Math.PI*p),a=g.a+Math.sin(performance.now()/1100+i)*1.1*(1-p);
+   return{x,y,d,k,a:d*(14+k*15),hx:W/2+(sm?d*.33:right?.24:-.19)*pw,hy}})};
+ const draw=()=>{const step=.54/N;let lean=0;
+  cs.forEach((c,i)=>{const g=G[i],p=cl((q-.08-i*step)/.34),e=io(p),s0=sm?.95:.56,air=Math.sin(Math.PI*p),a=g.a+Math.sin(performance.now()/1100+i)*1.1*(1-p);
    /* before the deal the cards fan out from the hands */
-   const r=a*Math.PI/180,Rr=ch*s0*.7,hx=g.hx+Math.sin(r)*Rr-cw/2,hy=g.hy-Math.cos(r)*Rr-ch/2+down;
+   const r=a*Math.PI/180,Rr=sm?cw*.62:ch*s0*.7,hx=g.hx+Math.sin(r)*Rr-cw/2,hy=g.hy-Math.cos(r)*Rr-ch/2;
    const x=mix(hx,g.x,e)+g.d*air*W*.02,y=mix(hy,g.y,e)-air*H*.1,z=mix(a,0,e),k=mix(s0,1,e)+air*.08;
    c.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${z.toFixed(2)}deg) scale(${k.toFixed(3)})`;
    c.firstChild.style.transform=`rotateY(${(180*(1-io(cl((p-.1)/.75)))).toFixed(1)}deg)`;
    c.style.zIndex=p>.1?40-i:10-g.k;c.dataset.p=p>.95?1:0;lean+=g.d*Math.sin(Math.PI*cl(p*2))});
-  me.style.transform=`translateY(${down.toFixed(1)}px) rotate(${(lean*.6).toFixed(2)}deg)`};
+  me.style.transform=`rotate(${(lean*.6).toFixed(2)}deg)`};
  const go=()=>{if(!live||LOW.matches)return;const b=deal.getBoundingClientRect(),want=cl(-b.top/(b.height-H));q+=(want-q)*.13;if(Math.abs(want-q)<.0004)q=want;draw();requestAnimationFrame(go)};
  size();
  if(R){deal.classList.add('flat');q=1;draw()}
